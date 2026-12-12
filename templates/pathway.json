@@ -1,0 +1,24 @@
+{
+  "case_id": "REPLACE_FROM_CASE",
+  "title": "",
+  "mode": "create",
+  "language": "en",
+  "canvas": {"width": 1600, "height": 1000, "background": "#ffffff"},
+  "zones": [],
+  "entities": [],
+  "edges": [],
+  "requirements": [],
+  "legend_encoding": {
+    "channels": [
+      {"visual_channel": "node.shape_and_font", "data_field": "entities[].kind", "encoding": "semantic_entity_styles", "label": "Entity class"},
+      {"visual_channel": "edge.stroke_dash_and_terminal", "data_field": "edges[].kind", "encoding": "semantic_edge_styles", "label": "Interaction type"}
+    ],
+    "notes": []
+  },
+  "source_review": {},
+  "_review": {"scientific": false, "visual": false, "notes": "Draft only; inspect originals and rendered preview."},
+  "contract_values": {},
+  "uncertainty": [],
+  "missing_information": [],
+  "change_log": []
+}
