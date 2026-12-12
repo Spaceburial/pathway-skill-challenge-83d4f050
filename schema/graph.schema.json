@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-bound biological mechanism graph",
+  "type": "object",
+  "required": ["case_id", "title", "mode", "entities", "edges", "zones", "_review"],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "title": {"type": "string", "minLength": 1},
+    "mode": {"enum": ["create", "edit"]},
+    "language": {"type": "string"},
+    "canvas": {"type": "object", "properties": {"width": {"type": "number", "exclusiveMinimum": 800}, "height": {"type": "number", "exclusiveMinimum": 500}, "background": {"type": "string"}}},
+    "zones": {"type": "array", "items": {"$ref": "#/$defs/zone"}},
+    "entities": {"type": "array", "items": {"$ref": "#/$defs/entity"}},
+    "edges": {"type": "array", "items": {"$ref": "#/$defs/edge"}},
+    "requirements": {"type": "array", "items": {"$ref": "#/$defs/requirement"}},
+    "legend_encoding": {"type": "object", "properties": {"channels": {"type": "array", "items": {"type": "object"}}, "svg_ids": {"type": "object", "description": "Edit mode: entity:<kind> and edge:<kind> map to actual legend text element IDs"}}},
+    "source_review": {"type": "object", "description": "Every source_id: reviewed, partial, or not_used with a reason for the latter two."},
+    "_review": {"type": "object", "required": ["scientific", "visual"], "properties": {"scientific": {"type": "boolean"}, "visual": {"type": "boolean"}, "notes": {"type": "string"}}},
+    "base_svg": {"type": "string", "description": "Edit mode only: actual input SVG path or unique source_id/name."},
+    "title_svg_id": {"type": "string"},
+    "svg_inventory": {"type": "object", "description": "Edit mode: every unmapped non-structural SVG ID must be in ignored with a reason"},
+    "edits": {"type": "array", "items": {"type": "object"}},
+    "contract_values": {"type": "object"},
+    "uncertainty": {"type": "array"},
+    "missing_information": {"type": "array"},
+    "change_log": {"type": "array"}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": ["source", "quote", "claim"],
+      "properties": {"source": {"type": "string"}, "quote": {"type": "string", "minLength": 1}, "claim": {"type": "string", "minLength": 1}, "page": {"type": "integer", "minimum": 1}, "line": {}, "row": {}, "field": {"type": "string"}, "section": {"type": "string"}, "json_pointer": {"type": "string"}}
+    },
+    "zone": {
+      "type": "object",
+      "required": ["id", "label", "role"],
+      "properties": {"id": {"type": "string"}, "label": {"type": "string"}, "role": {"type": "string"}, "height": {"type": "number", "exclusiveMinimum": 60}, "svg_id": {"type": "string", "description": "Edit mode: existing SVG element ID for measured compartment geometry"}, "label_svg_id": {"type": "string"}}
+    },
+    "entity": {
+      "type": "object",
+      "required": ["id", "name", "kind", "compartment", "evidence"],
+      "properties": {
+        "id": {"type": "string"}, "name": {"type": "string"}, "kind": {"enum": ["gene", "protein", "complex", "cell", "rna", "metabolite", "ion", "drug", "organelle", "other"]},
+        "compartment": {"type": "string", "description": "Existing zones[].id; use main only when no compartment is asserted."},
+        "transmembrane": {"type": "boolean"}, "rank": {"type": "integer", "minimum": 0}, "order": {"type": "number"}, "x": {"type": "number"}, "y": {"type": "number"},
+        "svg_id": {"type": "string"}, "label_svg_id": {"type": "string"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}},
+        "expression": {"type": "number"}, "activity": {"type": "number"}, "abundance": {"type": "number"}, "confidence": {"type": "number"}, "aliases": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "src", "dst", "kind", "evidence"],
+      "properties": {
+        "id": {"type": "string"}, "src": {"type": "string"}, "dst": {"type": "string"}, "kind": {"enum": ["activate", "inhibit", "bind", "modify", "transport"]},
+        "label": {"type": "string", "description": "Retain modification or transport semantics such as phosphorylation, ubiquitination, recruitment or translocation."},
+        "feedback": {"type": "boolean"}, "uncertain": {"type": "boolean"}, "evidence_strength": {"type": "number"},
+        "svg_id": {"type": "string"}, "label_svg_id": {"type": "string"},
+        "evidence": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidence"}}
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "required": ["id", "text", "status"],
+      "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "status": {"enum": ["represented", "not_applicable", "missing"]}, "entity_ids": {"type": "array", "items": {"type": "string"}}, "edge_ids": {"type": "array", "items": {"type": "string"}}, "zone_ids": {"type": "array", "items": {"type": "string"}}, "note": {"type": "string"}}
+    }
+  }
+}
