@@ -1,0 +1,15 @@
+{
+  "case_id": "synthetic-pathway-example",
+  "case_version": "fixture-1",
+  "sources": [{"path": "source.md", "version": "fixture-1"}],
+  "output_contract": {
+    "editable_source": {"type": "string", "description": "Path to editable SVG", "filename": "mechanism.svg"},
+    "exports": {"type": "array", "description": "Rendered PDF and PNG paths"},
+    "entities_path": {"type": "string", "description": "Entity table JSON", "filename": "entity_table.json"},
+    "evidence": {"type": "array", "description": "Recovered source evidence"},
+    "verification": {"type": "array", "description": "Executed checks"},
+    "verification_path": {"type": "string", "description": "Verification report JSON", "filename": "checks.json"},
+    "optional_note": {"type": "string", "required": false},
+    "required": ["editable_source", "exports", "entities_path", "evidence", "verification", "verification_path"]
+  }
+}
