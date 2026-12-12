@@ -1,0 +1,61 @@
+{
+  "case_id": "synthetic-pathway-example",
+  "title": "Synthetic EGF–EGFR pathway fixture (example only)",
+  "mode": "create",
+  "language": "en",
+  "canvas": {"width": 1600, "height": 1100, "background": "#ffffff"},
+  "zones": [
+    {"id": "extracellular", "label": "Extracellular", "role": "extracellular", "height": 180},
+    {"id": "membrane", "label": "Plasma membrane", "role": "membrane", "height": 100},
+    {"id": "cytoplasm", "label": "Cytoplasm", "role": "cytoplasm"},
+    {"id": "nucleus", "label": "Nucleus", "role": "nucleus", "height": 230}
+  ],
+  "entities": [
+    {"id": "egf", "name": "EGF", "kind": "protein", "compartment": "extracellular", "evidence": [{"source": "source.md", "section": "receptor statement", "claim": "EGF is the extracellular ligand", "quote": "Extracellular EGF binds the transmembrane EGFR at the plasma membrane."}]},
+    {"id": "egfr", "name": "EGFR", "kind": "protein", "compartment": "membrane", "transmembrane": true, "evidence": [{"source": "source.md", "section": "receptor statement", "claim": "EGFR is transmembrane", "quote": "Extracellular EGF binds the transmembrane EGFR at the plasma membrane."}]},
+    {"id": "ras", "name": "RAS", "kind": "protein", "compartment": "cytoplasm", "evidence": [{"source": "source.md", "section": "receptor-proximal statement", "claim": "EGFR activates cytoplasmic RAS", "quote": "EGFR activates RAS in the cytoplasm."}]},
+    {"id": "raf", "name": "RAF", "kind": "protein", "compartment": "cytoplasm", "evidence": [{"source": "source.md", "section": "branch statement", "claim": "RAS activates RAF", "quote": "RAS activates RAF in the cytoplasm."}]},
+    {"id": "pi3k", "name": "PI3K", "kind": "protein", "compartment": "cytoplasm", "evidence": [{"source": "source.md", "section": "parallel branch statement", "claim": "RAS activates PI3K in a parallel branch", "quote": "RAS activates PI3K in the cytoplasm as a parallel branch."}]},
+    {"id": "akt", "name": "AKT", "kind": "protein", "compartment": "cytoplasm", "evidence": [{"source": "source.md", "section": "parallel branch statement", "claim": "PI3K activates AKT", "quote": "PI3K activates AKT in the cytoplasm."}]},
+    {"id": "mek", "name": "MEK", "kind": "protein", "compartment": "cytoplasm", "evidence": [{"source": "source.md", "section": "modification statement", "claim": "RAF phosphorylates MEK", "quote": "RAF phosphorylates MEK in the cytoplasm."}]},
+    {"id": "erk_c", "name": "cytoplasmic ERK", "kind": "protein", "compartment": "cytoplasm", "evidence": [{"source": "source.md", "section": "modification statement", "claim": "MEK phosphorylates cytoplasmic ERK", "quote": "MEK phosphorylates cytoplasmic ERK."}]},
+    {"id": "erk_n", "name": "nuclear ERK", "kind": "protein", "compartment": "nucleus", "evidence": [{"source": "source.md", "section": "transport statement", "claim": "ERK translocates to the nucleus", "quote": "ERK translocates from the cytoplasm to the nucleus as nuclear ERK."}]},
+    {"id": "myc_gene", "name": "MYC", "kind": "gene", "compartment": "nucleus", "evidence": [{"source": "source.md", "section": "transcription statement", "claim": "nuclear ERK activates MYC transcription", "quote": "Nuclear ERK activates transcription of the MYC gene."}]}
+  ],
+  "edges": [
+    {"id": "e-bind", "src": "egf", "dst": "egfr", "kind": "bind", "evidence": [{"source": "source.md", "section": "receptor statement", "claim": "EGF binds EGFR", "quote": "Extracellular EGF binds the transmembrane EGFR at the plasma membrane."}]},
+    {"id": "e-ras", "src": "egfr", "dst": "ras", "kind": "activate", "evidence": [{"source": "source.md", "section": "receptor-proximal statement", "claim": "EGFR activates RAS", "quote": "EGFR activates RAS in the cytoplasm."}]},
+    {"id": "e-raf", "src": "ras", "dst": "raf", "kind": "activate", "evidence": [{"source": "source.md", "section": "branch statement", "claim": "RAS activates RAF", "quote": "RAS activates RAF in the cytoplasm."}]},
+    {"id": "e-pi3k", "src": "ras", "dst": "pi3k", "kind": "activate", "label": "parallel branch", "evidence": [{"source": "source.md", "section": "parallel branch statement", "claim": "RAS activates PI3K in a parallel branch", "quote": "RAS activates PI3K in the cytoplasm as a parallel branch."}]},
+    {"id": "e-akt", "src": "pi3k", "dst": "akt", "kind": "activate", "evidence": [{"source": "source.md", "section": "parallel branch statement", "claim": "PI3K activates AKT", "quote": "PI3K activates AKT in the cytoplasm."}]},
+    {"id": "e-mek", "src": "raf", "dst": "mek", "kind": "modify", "label": "phosphorylation", "evidence": [{"source": "source.md", "section": "modification statement", "claim": "RAF phosphorylates MEK", "quote": "RAF phosphorylates MEK in the cytoplasm."}]},
+    {"id": "e-erk", "src": "mek", "dst": "erk_c", "kind": "modify", "label": "phosphorylation", "evidence": [{"source": "source.md", "section": "modification statement", "claim": "MEK phosphorylates cytoplasmic ERK", "quote": "MEK phosphorylates cytoplasmic ERK."}]},
+    {"id": "e-feedback", "src": "erk_c", "dst": "raf", "kind": "inhibit", "feedback": true, "evidence": [{"source": "source.md", "section": "feedback statement", "claim": "cytoplasmic ERK inhibits RAF", "quote": "Cytoplasmic ERK inhibits RAF by negative feedback."}]},
+    {"id": "e-transport", "src": "erk_c", "dst": "erk_n", "kind": "transport", "label": "translocation", "evidence": [{"source": "source.md", "section": "transport statement", "claim": "ERK moves from cytoplasm to nucleus", "quote": "ERK translocates from the cytoplasm to the nucleus as nuclear ERK."}]},
+    {"id": "e-myc", "src": "erk_n", "dst": "myc_gene", "kind": "activate", "label": "transcription", "evidence": [{"source": "source.md", "section": "transcription statement", "claim": "nuclear ERK activates MYC transcription", "quote": "Nuclear ERK activates transcription of the MYC gene."}]}
+  ],
+  "requirements": [
+    {"id": "req-receptor", "text": "Represent extracellular ligand binding to a transmembrane receptor and receptor-proximal activation.", "status": "represented", "entity_ids": ["egf", "egfr", "ras"], "edge_ids": ["e-bind", "e-ras"], "zone_ids": ["extracellular", "membrane", "cytoplasm"]},
+    {"id": "req-branches", "text": "Preserve the RAF–MEK–ERK and PI3K–AKT parallel branches with modification semantics.", "status": "represented", "entity_ids": ["raf", "mek", "erk_c", "pi3k", "akt"], "edge_ids": ["e-raf", "e-mek", "e-erk", "e-pi3k", "e-akt"]},
+    {"id": "req-feedback", "text": "Show negative feedback from cytoplasmic ERK to RAF.", "status": "represented", "entity_ids": ["erk_c", "raf"], "edge_ids": ["e-feedback"]},
+    {"id": "req-nuclear", "text": "Show ERK nuclear translocation and activation of MYC transcription with an italic gene label.", "status": "represented", "entity_ids": ["erk_n", "myc_gene"], "edge_ids": ["e-transport", "e-myc"], "zone_ids": ["nucleus"]}
+  ],
+  "legend_encoding": {
+    "channels": [
+      {"visual_channel": "node.shape_and_font", "data_field": "entities[].kind", "encoding": "semantic_entity_styles", "label": "Entity class"},
+      {"visual_channel": "edge.stroke_dash_and_terminal", "data_field": "edges[].kind", "encoding": "semantic_edge_styles", "label": "Interaction type"},
+      {"visual_channel": "node.fill", "data_field": "entities[].expression", "encoding": {"missing": "#e5e7eb", "reason": "No expression data are supplied"}, "label": "Expression (neutral when missing)"},
+      {"visual_channel": "edge.stroke_width", "data_field": "edges[].evidence_strength", "encoding": {"missing": "kind_default", "reason": "No evidence-strength values are supplied"}, "label": "Evidence strength"}
+    ],
+    "notes": ["Synthetic fixture; no quantitative expression or evidence-strength values are asserted."]
+  },
+  "source_review": {
+    "S001": {"status": "reviewed", "reason": "All synthetic mechanism statements compared with graph."},
+    "S002": {"status": "reviewed", "reason": "All workorder requirements represented."}
+  },
+  "_review": {"scientific": true, "visual": true, "notes": "Fixture reviewed for software regression; not a biological reference."},
+  "contract_values": {},
+  "uncertainty": [{"item": "scope", "reason": "Synthetic software fixture, not a claim about native cellular mechanism."}],
+  "missing_information": [],
+  "change_log": [{"file": "graph.json", "change": "Authored from marked synthetic fixture", "reason": "Interface and verification regression"}]
+}
