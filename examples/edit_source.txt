@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs id="defs"><marker id="binding-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><circle cx="5" cy="5" r="3" fill="#7c3aed"/></marker></defs>
+  <g id="layer-background"><rect id="background" x="0" y="0" width="800" height="500" fill="#ffffff"/><text id="visible-title" x="400" y="40" text-anchor="middle">Synthetic receptor edit fixture</text></g>
+  <g id="layer-compartments"><text id="extracellular-label" x="55" y="75">Extracellular</text><rect id="membrane" x="40" y="180" width="720" height="70" fill="#fef3c7"/><text id="membrane-label" x="55" y="205">Plasma membrane</text></g>
+  <g id="layer-edges"><path id="edge-old" d="M 190 130 L 390 215" stroke="#2563eb" fill="none"/><text id="edge-label" x="270" y="160">activation</text></g>
+  <g id="layer-entities"><g id="ligand"><ellipse cx="180" cy="110" rx="70" ry="35" fill="#ffffff" stroke="#334155"/><text id="ligand-label" x="180" y="115">Old ligand</text></g><g id="receptor"><rect x="330" y="160" width="130" height="110" fill="#ffffff" stroke="#334155"/><text id="receptor-label" x="395" y="220">Receptor</text></g></g>
+  <g id="layer-legend"><text id="legend-title" x="45" y="430">Legend</text><text id="legend-protein" x="45" y="452">Protein</text><text id="legend-edge" x="45" y="475">solid arrow = activation</text></g>
+</svg>
